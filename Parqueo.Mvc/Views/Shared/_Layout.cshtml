@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Parqueos</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Parqueo.Mvc.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Graficas" asp-action="Index">Parqueos</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        @if (await Autorizacion.PuedeAsync(User, Recursos.Graficas, NivelesAcceso.Lectura))
+                        {
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Graficas" asp-action="Index">Gráficas</a></li>
+                        }
+                        @if (await Autorizacion.PuedeAsync(User, Recursos.Ingresos, NivelesAcceso.Lectura))
+                        {
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Ingresos" asp-action="Index">Caja (ingresos y cobros)</a></li>
+                        }
+                        @if (await Autorizacion.PuedeAsync(User, Recursos.Parqueos, NivelesAcceso.Lectura))
+                        {
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Parqueos" asp-action="Index">Parqueos</a></li>
+                        }
+                        @if (await Autorizacion.PuedeAsync(User, Recursos.Automoviles, NivelesAcceso.Lectura))
+                        {
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Automoviles" asp-action="Index">Automóviles</a></li>
+                        }
+                        @if (await Autorizacion.PuedeAsync(User, Recursos.Usuarios, NivelesAcceso.Escritura))
+                        {
+                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Usuarios" asp-action="Index">Usuarios</a></li>
+                        }
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="text-decoration-none text-dark" asp-controller="Cuenta" asp-action="Perfil" title="Ver mi perfil">
+                                <strong>@User.Identity.Name</strong>
+                            </a>
+                            @foreach (var rol in User.FindAll(System.Security.Claims.ClaimTypes.Role).Select(c => c.Value))
+                            {
+                                <span class="badge @(rol == Roles.Administrador ? "bg-danger" : rol == Roles.Cajero ? "bg-primary" : "bg-secondary")">@rol</span>
+                            }
+                            <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Cerrar sesión</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-dark border">Invitado · solo lectura</span>
+                            <a class="btn btn-sm btn-dark" asp-controller="Cuenta" asp-action="IniciarSesion"
+                               asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">Iniciar sesión</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container-fluid px-4">
+        <main role="main" class="pb-3">
+            @if (TempData["Mensaje"] is string mensaje)
+            {
+                <div class="alert alert-success">@mensaje</div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert alert-danger">@error</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - BSI-19 Programación Avanzada - Trabajo en Clase 06
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

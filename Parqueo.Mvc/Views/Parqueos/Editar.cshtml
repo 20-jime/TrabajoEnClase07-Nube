@@ -1,0 +1,27 @@
+@model PrqParqueo
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Nuevo parqueo" : "Editar parqueo";
+}
+<h1 class="h3">@ViewData["Title"]</h1>
+<form asp-action="Editar" method="post" class="row g-3" style="max-width:560px">
+    <input type="hidden" asp-for="Id" />
+    <div class="col-12">
+        <label asp-for="NombreProvincia" class="form-label">Provincia</label>
+        <input asp-for="NombreProvincia" class="form-control" />
+        <span asp-validation-for="NombreProvincia" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Nombre" class="form-label">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger small"></span>
+    </div>
+    <div class="col-6">
+        <label asp-for="PrecioPorHora" class="form-label">Precio por hora (₡)</label>
+        <input asp-for="PrecioPorHora" type="number" step="50" min="0" class="form-control" />
+        <span asp-validation-for="PrecioPorHora" class="text-danger small"></span>
+    </div>
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>

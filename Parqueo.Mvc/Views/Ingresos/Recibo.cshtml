@@ -1,0 +1,19 @@
+@model Cobro
+@{
+    ViewData["Title"] = "Recibo";
+}
+<div class="card border-success" style="max-width:480px">
+    <div class="card-header bg-success text-white">Recibo de parqueo #@Model.Ingreso.Consecutivo</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-5">Parqueo</dt><dd class="col-7">@Model.Parqueo.Nombre</dd>
+            <dt class="col-5">Automóvil</dt><dd class="col-7">@Model.Automovil?.Fabricante @Model.Automovil?.Tipo · @Model.Automovil?.Color</dd>
+            <dt class="col-5">Entrada</dt><dd class="col-7">@Model.Ingreso.FechaHoraEntrada.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-5">Salida</dt><dd class="col-7">@Model.Ingreso.FechaHoraSalida?.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-5">Horas</dt><dd class="col-7">@Model.HorasCobradas × ₡@Model.Parqueo.PrecioPorHora.ToString("N0")</dd>
+            <dt class="col-5 fs-5">Total pagado</dt><dd class="col-7 fs-5 fw-bold">₡@Model.Monto.ToString("N0")</dd>
+        </dl>
+        <p class="small text-muted mt-3 mb-0">Atendido por: @User.Identity?.Name</p>
+    </div>
+</div>
+<a class="btn btn-outline-secondary mt-3" asp-action="Index" asp-route-idParqueo="@Model.Parqueo.Id">Volver a la caja</a>

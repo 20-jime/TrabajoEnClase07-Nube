@@ -1,0 +1,23 @@
+@model EntradaViewModel
+@{
+    ViewData["Title"] = "Registrar entrada";
+}
+<h1 class="h3">Registrar entrada</h1>
+<p class="text-muted">@Model.Parqueo.NombreProvincia · @Model.Parqueo.Nombre · hora de entrada: ahora (@DateTime.Now.ToString("HH:mm"))</p>
+<form asp-action="Entrada" method="post" class="row g-3" style="max-width:640px">
+    <input type="hidden" name="idParqueo" value="@Model.Parqueo.Id" />
+    <div class="col-12">
+        <label class="form-label" for="idAutomovil">Automóvil</label>
+        <select id="idAutomovil" name="idAutomovil" class="form-select" required>
+            <option value="">-- Seleccione --</option>
+            @foreach (var a in Model.Automoviles)
+            {
+                <option value="@a.Id">#@a.Id · @a.Fabricante @a.Tipo · @a.Color (@a.Anio)</option>
+            }
+        </select>
+    </div>
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Registrar entrada</button>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-idParqueo="@Model.Parqueo.Id">Cancelar</a>
+    </div>
+</form>

@@ -1,0 +1,42 @@
+@model PerfilViewModel
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+<h1 class="h3 mb-3">Mi perfil</h1>
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card"><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-5">Usuario</dt><dd class="col-7">@User.Identity?.Name</dd>
+                <dt class="col-5">Nombre</dt><dd class="col-7">@(Model.Usuario?.Nombre ?? "-")</dd>
+                <dt class="col-5">Correo</dt><dd class="col-7">@(Model.Usuario?.Correo ?? "-")</dd>
+                <dt class="col-5">Proveedor</dt><dd class="col-7">@Model.Proveedor</dd>
+                <dt class="col-5">Registrado</dt><dd class="col-7">@Model.Usuario?.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</dd>
+                <dt class="col-5">Perfiles</dt>
+                <dd class="col-7">@string.Join(", ", Model.Roles)</dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-md-7">
+        <div class="card"><div class="card-body">
+            <h2 class="h6">Permisos efectivos</h2>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Controlador</th><th>Acceso</th></tr></thead>
+                <tbody>
+                @foreach (var recurso in Recursos.Todos)
+                {
+                    var nivel = Model.Permisos.GetValueOrDefault(recurso);
+                    <tr>
+                        <td>@recurso</td>
+                        <td>
+                            @if (nivel == NivelesAcceso.Escritura) { <span class="badge bg-success">Escritura (completo)</span> }
+                            else if (nivel == NivelesAcceso.Lectura) { <span class="badge bg-info text-dark">Solo lectura</span> }
+                            else { <span class="badge bg-light text-muted border">Sin acceso</span> }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div></div>
+    </div>
+</div>

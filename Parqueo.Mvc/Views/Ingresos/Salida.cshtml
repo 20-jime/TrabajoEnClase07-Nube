@@ -1,0 +1,22 @@
+@model Cobro
+@{
+    ViewData["Title"] = "Registrar salida";
+}
+<h1 class="h3">Registrar salida y cobrar</h1>
+<div class="card" style="max-width:520px">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-5">Ingreso</dt><dd class="col-7">#@Model.Ingreso.Consecutivo</dd>
+            <dt class="col-5">Parqueo</dt><dd class="col-7">@Model.Parqueo.Nombre</dd>
+            <dt class="col-5">Automóvil</dt><dd class="col-7">@Model.Automovil?.Fabricante @Model.Automovil?.Tipo · @Model.Automovil?.Color</dd>
+            <dt class="col-5">Entrada</dt><dd class="col-7">@Model.Ingreso.FechaHoraEntrada.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-5">Salida</dt><dd class="col-7">ahora (@Model.Ingreso.FechaHoraSalida?.ToString("HH:mm"))</dd>
+            <dt class="col-5">Horas a cobrar</dt><dd class="col-7">@Model.HorasCobradas × ₡@Model.Parqueo.PrecioPorHora.ToString("N0")</dd>
+            <dt class="col-5 fs-5">Total</dt><dd class="col-7 fs-5 fw-bold">₡@Model.Monto.ToString("N0")</dd>
+        </dl>
+        <form asp-action="Salida" asp-route-id="@Model.Ingreso.Consecutivo" method="post" class="mt-3 d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Confirmar salida y cobro</button>
+            <a class="btn btn-outline-secondary" asp-action="Index" asp-route-idParqueo="@Model.Parqueo.Id">Cancelar</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+@model PrqAutomovil
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Nuevo automóvil" : "Editar automóvil";
+    var tipos = (string[])ViewData["Tipos"]!;
+}
+<h1 class="h3">@ViewData["Title"]</h1>
+<form asp-action="Editar" method="post" class="row g-3" style="max-width:560px">
+    <input type="hidden" asp-for="Id" />
+    <div class="col-6">
+        <label asp-for="Fabricante" class="form-label">Fabricante</label>
+        <input asp-for="Fabricante" class="form-control" />
+        <span asp-validation-for="Fabricante" class="text-danger small"></span>
+    </div>
+    <div class="col-6">
+        <label asp-for="Tipo" class="form-label">Tipo</label>
+        <select asp-for="Tipo" class="form-select">
+            <option value="">-- Seleccione --</option>
+            @foreach (var t in tipos) { <option value="@t">@t</option> }
+        </select>
+        <span asp-validation-for="Tipo" class="text-danger small"></span>
+    </div>
+    <div class="col-6">
+        <label asp-for="Color" class="form-label">Color</label>
+        <input asp-for="Color" class="form-control" />
+        <span asp-validation-for="Color" class="text-danger small"></span>
+    </div>
+    <div class="col-6">
+        <label asp-for="Anio" class="form-label">Año</label>
+        <input asp-for="Anio" type="number" class="form-control" />
+        <span asp-validation-for="Anio" class="text-danger small"></span>
+    </div>
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>

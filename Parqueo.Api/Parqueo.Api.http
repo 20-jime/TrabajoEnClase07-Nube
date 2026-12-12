@@ -1,0 +1,28 @@
+@api = http://localhost:5100
+
+### Provincias
+GET {{api}}/api/parqueos/provincias
+
+### Parqueos de una provincia
+GET {{api}}/api/parqueos?provincia=San José
+
+### Estadísticas de entradas de hoy (agrupadas por hora de entrada)
+GET {{api}}/api/estadisticas/1?movimiento=Entrada
+
+### Estadísticas de salidas de una fecha (agrupadas por hora de salida)
+GET {{api}}/api/estadisticas/1?fecha=2026-12-12&movimiento=Salida
+
+### Registrar una entrada (las gráficas de hoy se actualizan solas)
+POST {{api}}/api/ingresos
+Content-Type: application/json
+
+{ "idParqueo": 1, "idAutomovil": 3 }
+
+### Registrar la salida de un ingreso
+PUT {{api}}/api/ingresos/1/salida
+Content-Type: application/json
+
+{ }
+
+### Simular 10 entradas ahora mismo
+POST {{api}}/api/simulador/1?cantidad=10&movimiento=Entrada

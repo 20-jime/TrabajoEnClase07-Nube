@@ -1,0 +1,92 @@
+@model Parqueo.Mvc.Models.GraficasViewModel
+@{
+    ViewData["Title"] = "Entradas y salidas por hora";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Movimiento de vehículos por hora</h1>
+    <div class="small text-muted">
+        Fuentes (appsettings.json): provincias = <strong>@Model.FuenteProvincias</strong>,
+        parqueos = <strong>@Model.FuenteParqueos</strong>,
+        estadísticas = <strong>@Model.FuenteEstadisticas</strong>
+        &middot; SignalR: <span id="estadoConexion" class="badge bg-secondary">desconectado</span>
+    </div>
+</div>
+
+<form id="formFiltros" class="row g-3 align-items-end mb-4 p-3 bg-light border rounded">
+    <div class="col-md-2">
+        <label for="provincia" class="form-label">Provincia</label>
+        <select id="provincia" class="form-select" asp-items="Model.Provincias">
+            <option value="">-- Seleccione --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="parqueo" class="form-label">Parqueo</label>
+        <select id="parqueo" class="form-select" disabled>
+            <option value="">-- Seleccione una provincia --</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label for="fecha" class="form-label">Fecha</label>
+        <input id="fecha" type="date" class="form-control" value="@Model.FechaHoy.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3">
+        <span class="form-label d-block">Monitorear</span>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="movimiento" id="movEntrada" value="Entrada" checked />
+            <label class="form-check-label" for="movEntrada">Entradas</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="movimiento" id="movSalida" value="Salida" />
+            <label class="form-check-label" for="movSalida">Salidas</label>
+        </div>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button id="btnConsultar" type="submit" class="btn btn-primary" disabled>Consultar</button>
+    </div>
+</form>
+
+<div id="resumen" class="alert alert-info d-none"></div>
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card"><div class="card-body">
+            <h2 class="h6 card-title" id="tituloTotal">Total de vehículos</h2>
+            <div style="height:280px"><canvas id="graficoTotal"></canvas></div>
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h2 class="h6 card-title">Sedán</h2>
+            <div style="height:220px"><canvas id="graficoSedan"></canvas></div>
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h2 class="h6 card-title">4x4</h2>
+            <div style="height:220px"><canvas id="graficoCuatro"></canvas></div>
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card"><div class="card-body">
+            <h2 class="h6 card-title">Otros (motos y demás tipos)</h2>
+            <div style="height:220px"><canvas id="graficoOtros"></canvas></div>
+        </div></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <script>
+        window.configGraficas = {
+            urlHub: '@Model.UrlHub',
+            urlParqueos: '@Url.Action("Parqueos", "Graficas")',
+            urlDatos: '@Url.Action("Datos", "Graficas")',
+            fechaHoy: '@Model.FechaHoy.ToString("yyyy-MM-dd")',
+            // Diferencia entre el reloj del servidor y el del navegador (la línea de "hora actual" usa la hora del servidor)
+            desfaseMs: new Date('@Model.AhoraServidor.ToString("yyyy-MM-ddTHH:mm:ss")').getTime() - Date.now()
+        };
+    </script>
+    <script src="~/js/graficas.js" asp-append-version="true"></script>
+}

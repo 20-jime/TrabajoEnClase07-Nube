@@ -1,0 +1,47 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/Parqueo.Api/bin/Debug/net8.0/Parqueo.Api.dll",
+      "cwd": "${workspaceFolder}/Parqueo.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5100"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Now listening on: (http://\\S+)",
+        "uriFormat": "%s/swagger"
+      }
+    },
+    {
+      "name": "MVC",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/Parqueo.Mvc/bin/Debug/net8.0/Parqueo.Mvc.dll",
+      "cwd": "${workspaceFolder}/Parqueo.Mvc",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5200"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Now listening on: (http://\\S+)"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "API + MVC",
+      "configurations": [
+        "API",
+        "MVC"
+      ],
+      "preLaunchTask": "build",
+      "stopAll": true
+    }
+  ]
+}

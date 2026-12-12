@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- ASP.NET Core (IConfiguration, IServiceCollection, etc.) -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!-- VerificacionLocal=true solo se usa para compilar sin acceso a NuGet. En Visual Studio NO se define. -->
+  <ItemGroup Condition="'$(VerificacionLocal)' != 'true'">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(VerificacionLocal)' == 'true'">
+    <Compile Remove="Contexto\**" />
+    <Compile Remove="Implementaciones\ParqueoRepositorioBaseDatos.cs" />
+    <Compile Remove="Implementaciones\InicializadorBaseDatos.cs" />
+    <Compile Remove="Implementaciones\UsuarioRepositorioBaseDatos.cs" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(VerificacionLocal)' == 'true'">
+    <DefineConstants>$(DefineConstants);VERIFICACION_LOCAL</DefineConstants>
+  </PropertyGroup>
+
+</Project>

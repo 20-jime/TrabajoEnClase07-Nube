@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "Acceso denegado";
+}
+<div class="alert alert-warning">
+    <h1 class="h4">Acceso denegado</h1>
+    <p class="mb-2">Tu perfil no tiene permiso de <strong>escritura</strong> para esta pantalla. Puedes consultarla, pero no modificarla.</p>
+    <a class="btn btn-sm btn-outline-dark" href="javascript:history.back()">Volver</a>
+    <a class="btn btn-sm btn-outline-dark" asp-controller="Cuenta" asp-action="Perfil">Ver mis permisos</a>
+</div>

@@ -1,0 +1,5 @@
+[
+ { "Id": 1, "Nombre": "ReadOnly", "Descripcion": "Perfil por defecto: solo consulta." },
+ { "Id": 2, "Nombre": "Cajero", "Descripcion": "Registra ingresos, salidas y cobros. El resto, solo lectura." },
+ { "Id": 3, "Nombre": "Administrador", "Descripcion": "Acceso total, incluida la administración de usuarios." }
+]

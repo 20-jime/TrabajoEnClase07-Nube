@@ -1,0 +1,62 @@
+[
+ {
+  "Id": 1,
+  "NombreProvincia": "San José",
+  "Nombre": "Parqueo Avenida Central",
+  "PrecioPorHora": 1500
+ },
+ {
+  "Id": 2,
+  "NombreProvincia": "San José",
+  "Nombre": "Parqueo Mall San Pedro",
+  "PrecioPorHora": 1200
+ },
+ {
+  "Id": 3,
+  "NombreProvincia": "Alajuela",
+  "Nombre": "Parqueo Aeropuerto Juan Santamaría",
+  "PrecioPorHora": 2500
+ },
+ {
+  "Id": 4,
+  "NombreProvincia": "Alajuela",
+  "Nombre": "Parqueo Centro de Alajuela",
+  "PrecioPorHora": 900
+ },
+ {
+  "Id": 5,
+  "NombreProvincia": "Cartago",
+  "Nombre": "Parqueo Basílica de los Ángeles",
+  "PrecioPorHora": 800
+ },
+ {
+  "Id": 6,
+  "NombreProvincia": "Heredia",
+  "Nombre": "Parqueo Oxígeno",
+  "PrecioPorHora": 1000
+ },
+ {
+  "Id": 7,
+  "NombreProvincia": "Heredia",
+  "Nombre": "Parqueo Centro de Heredia",
+  "PrecioPorHora": 850
+ },
+ {
+  "Id": 8,
+  "NombreProvincia": "Guanacaste",
+  "Nombre": "Parqueo Playa Tamarindo",
+  "PrecioPorHora": 1300
+ },
+ {
+  "Id": 9,
+  "NombreProvincia": "Puntarenas",
+  "Nombre": "Parqueo Paseo de los Turistas",
+  "PrecioPorHora": 900
+ },
+ {
+  "Id": 10,
+  "NombreProvincia": "Limón",
+  "Nombre": "Parqueo Terminal de Cruceros",
+  "PrecioPorHora": 1100
+ }
+]

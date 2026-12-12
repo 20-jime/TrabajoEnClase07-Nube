@@ -1,0 +1,28 @@
+@model List<PrqAutomovil>
+@{
+    ViewData["Title"] = "Automóviles";
+    var puedeEditar = (bool)(ViewData["PuedeEditar"] ?? false);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Automóviles</h1>
+    @if (puedeEditar)
+    {
+        <a class="btn btn-success" asp-action="Editar">+ Nuevo automóvil</a>
+    }
+    else
+    {
+        <span class="badge bg-warning text-dark">Solo lectura</span>
+    }
+</div>
+<table class="table table-sm table-hover">
+    <thead><tr><th>#</th><th>Fabricante</th><th>Tipo</th><th>Color</th><th>Año</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Id</td><td>@a.Fabricante</td><td>@a.Tipo</td><td>@a.Color</td><td>@a.Anio</td>
+            <td class="text-end">@if (puedeEditar) { <a class="btn btn-sm btn-outline-primary" asp-action="Editar" asp-route-id="@a.Id">Editar</a> }</td>
+        </tr>
+    }
+    </tbody>
+</table>

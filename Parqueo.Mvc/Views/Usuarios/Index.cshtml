@@ -1,0 +1,57 @@
+@model UsuariosViewModel
+@{
+    ViewData["Title"] = "Usuarios";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Usuarios y perfiles</h1>
+    <span class="small text-muted">Fuentes: usuarios = <strong>@Model.FuenteUsuarios</strong>, roles y permisos = <strong>@Model.FuenteRoles</strong></span>
+</div>
+
+<div class="card mb-4"><div class="card-body">
+    <h2 class="h6">Usuarios registrados</h2>
+    <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>#</th><th>Usuario</th><th>Nombre</th><th>Proveedor</th><th>Último ingreso</th><th>Perfiles</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var u in Model.Usuarios)
+        {
+            <tr>
+                <td>@u.Usuario.Id</td>
+                <td>@u.Usuario.NombreUsuario</td>
+                <td>@u.Usuario.Nombre</td>
+                <td>@u.Usuario.Proveedor</td>
+                <td>@u.Usuario.UltimoIngreso?.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@foreach (var r in u.Roles) { <span class="badge @(r == Roles.Administrador ? "bg-danger" : r == Roles.Cajero ? "bg-primary" : "bg-secondary") me-1">@r</span> }</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Editar" asp-route-id="@u.Usuario.Id">Cambiar perfiles</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div></div>
+
+<div class="card"><div class="card-body">
+    <h2 class="h6">Permisos por perfil (tabla PRQ_RolPermisos)</h2>
+    <table class="table table-sm table-bordered text-center mb-0">
+        <thead><tr><th class="text-start">Perfil</th>@foreach (var r in Recursos.Todos) { <th>@r</th> }</tr></thead>
+        <tbody>
+        @foreach (var rol in Model.Roles)
+        {
+            <tr>
+                <td class="text-start"><strong>@rol.Nombre</strong><br /><span class="small text-muted">@rol.Descripcion</span></td>
+                @foreach (var recurso in Recursos.Todos)
+                {
+                    var nivel = Model.Permisos.FirstOrDefault(p => p.IdRol == rol.Id && p.Controlador == recurso)?.NivelAcceso;
+                    <td>
+                        @if (nivel == NivelesAcceso.Escritura) { <span class="badge bg-success">Escritura</span> }
+                        else if (nivel == NivelesAcceso.Lectura) { <span class="badge bg-info text-dark">Lectura</span> }
+                        else { <span class="text-muted">—</span> }
+                    </td>
+                }
+            </tr>
+        }
+        <tr class="table-light">
+            <td class="text-start"><strong>Invitado</strong><br /><span class="small text-muted">No autenticado: usa los permisos de ReadOnly</span></td>
+            <td colspan="@Recursos.Todos.Length" class="small text-muted align-middle">Igual que ReadOnly</td>
+        </tr>
+        </tbody>
+    </table>
+</div></div>

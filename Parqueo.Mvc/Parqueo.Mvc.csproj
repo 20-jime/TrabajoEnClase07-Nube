@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Los JSON de ../Datos viajan con la publicación (carpeta DatosIniciales) para sembrar la carpeta de datos en Azure -->
+  <ItemGroup>
+    <None Include="..\Datos\*.json" Link="DatosIniciales\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Parqueo.Repositorio\Parqueo.Repositorio.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>parqueo-mvc-trabajo-en-clase-06</UserSecretsId>
+    <!-- Compilado para .NET 8, pero puede ejecutarse en un runtime más nuevo (Azure ya ofrece .NET 10) -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+</Project>

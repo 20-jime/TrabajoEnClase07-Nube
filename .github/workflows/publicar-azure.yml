@@ -1,0 +1,52 @@
+# Compila Parqueo.Mvc con cada push a main y, si el repositorio ya tiene el perfil de publicación,
+# lo publica en Azure App Service.
+# Requisitos para publicar (ver README, sección "Publicar en Azure"):
+#   1. Crear la Web App en Azure con el nombre de AZURE_WEBAPP_NAME.
+#   2. Guardar el "publish profile" de la Web App en el secreto AZURE_WEBAPP_PUBLISH_PROFILE del repositorio.
+# Mientras el secreto no exista, el workflow solo compila y guarda el paquete (queda en verde).
+name: Publicar en Azure
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:        # permite ejecutarlo a mano desde la pestaña Actions
+
+env:
+  AZURE_WEBAPP_NAME: parqueo-20jime     # <- cámbialo si en Azure usaste otro nombre
+  DOTNET_VERSION: '8.0.x'
+
+jobs:
+  compilar-y-publicar:
+    runs-on: ubuntu-latest
+    env:
+      # GitHub no permite usar secretos directamente en un "if"; se pasa por una variable.
+      TIENE_PERFIL: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE != '' }}
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Compilar y publicar Parqueo.Mvc
+        run: dotnet publish Parqueo.Mvc/Parqueo.Mvc.csproj -c Release -o ./publicacion
+
+      - name: Guardar el paquete publicado
+        uses: actions/upload-artifact@v4
+        with:
+          name: parqueo-mvc-publicacion
+          path: ./publicacion
+
+      - name: Subir a Azure App Service
+        if: env.TIENE_PERFIL == 'true'
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publicacion
+
+      - name: Aviso (todavía sin Azure)
+        if: env.TIENE_PERFIL != 'true'
+        run: echo "::notice::Compilación correcta. No se publicó en Azure porque falta el secreto AZURE_WEBAPP_PUBLISH_PROFILE."

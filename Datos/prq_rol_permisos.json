@@ -1,0 +1,80 @@
+[
+ {
+  "Id": 1,
+  "IdRol": 1,
+  "Controlador": "Graficas",
+  "NivelAcceso": "Lectura"
+ },
+ {
+  "Id": 2,
+  "IdRol": 1,
+  "Controlador": "Parqueos",
+  "NivelAcceso": "Lectura"
+ },
+ {
+  "Id": 3,
+  "IdRol": 1,
+  "Controlador": "Automoviles",
+  "NivelAcceso": "Lectura"
+ },
+ {
+  "Id": 4,
+  "IdRol": 1,
+  "Controlador": "Ingresos",
+  "NivelAcceso": "Lectura"
+ },
+ {
+  "Id": 5,
+  "IdRol": 2,
+  "Controlador": "Graficas",
+  "NivelAcceso": "Lectura"
+ },
+ {
+  "Id": 6,
+  "IdRol": 2,
+  "Controlador": "Parqueos",
+  "NivelAcceso": "Lectura"
+ },
+ {
+  "Id": 7,
+  "IdRol": 2,
+  "Controlador": "Automoviles",
+  "NivelAcceso": "Lectura"
+ },
+ {
+  "Id": 8,
+  "IdRol": 2,
+  "Controlador": "Ingresos",
+  "NivelAcceso": "Escritura"
+ },
+ {
+  "Id": 9,
+  "IdRol": 3,
+  "Controlador": "Graficas",
+  "NivelAcceso": "Escritura"
+ },
+ {
+  "Id": 10,
+  "IdRol": 3,
+  "Controlador": "Parqueos",
+  "NivelAcceso": "Escritura"
+ },
+ {
+  "Id": 11,
+  "IdRol": 3,
+  "Controlador": "Automoviles",
+  "NivelAcceso": "Escritura"
+ },
+ {
+  "Id": 12,
+  "IdRol": 3,
+  "Controlador": "Ingresos",
+  "NivelAcceso": "Escritura"
+ },
+ {
+  "Id": 13,
+  "IdRol": 3,
+  "Controlador": "Usuarios",
+  "NivelAcceso": "Escritura"
+ }
+]

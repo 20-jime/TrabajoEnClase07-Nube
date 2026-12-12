@@ -1,0 +1,422 @@
+[
+ {
+  "Id": 1,
+  "Color": "Negro",
+  "Anio": 2018,
+  "Fabricante": "Honda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 2,
+  "Color": "Negro",
+  "Anio": 2015,
+  "Fabricante": "Honda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 3,
+  "Color": "Verde",
+  "Anio": 2026,
+  "Fabricante": "Ford",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 4,
+  "Color": "Vino",
+  "Anio": 2026,
+  "Fabricante": "Jeep",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 5,
+  "Color": "Rojo",
+  "Anio": 2008,
+  "Fabricante": "Bajaj",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 6,
+  "Color": "Negro",
+  "Anio": 2011,
+  "Fabricante": "Nissan",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 7,
+  "Color": "Negro",
+  "Anio": 2022,
+  "Fabricante": "Toyota",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 8,
+  "Color": "Vino",
+  "Anio": 2018,
+  "Fabricante": "Mitsubishi",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 9,
+  "Color": "Verde",
+  "Anio": 2016,
+  "Fabricante": "Suzuki",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 10,
+  "Color": "Plata",
+  "Anio": 2020,
+  "Fabricante": "Bajaj",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 11,
+  "Color": "Negro",
+  "Anio": 2018,
+  "Fabricante": "Toyota",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 12,
+  "Color": "Azul",
+  "Anio": 2017,
+  "Fabricante": "Kia",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 13,
+  "Color": "Gris",
+  "Anio": 2026,
+  "Fabricante": "Suzuki",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 14,
+  "Color": "Blanco",
+  "Anio": 2019,
+  "Fabricante": "Suzuki",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 15,
+  "Color": "Vino",
+  "Anio": 2021,
+  "Fabricante": "Yamaha",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 16,
+  "Color": "Verde",
+  "Anio": 2026,
+  "Fabricante": "Honda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 17,
+  "Color": "Vino",
+  "Anio": 2011,
+  "Fabricante": "Kia",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 18,
+  "Color": "Vino",
+  "Anio": 2020,
+  "Fabricante": "Ford",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 19,
+  "Color": "Azul",
+  "Anio": 2021,
+  "Fabricante": "Ford",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 20,
+  "Color": "Vino",
+  "Anio": 2024,
+  "Fabricante": "Bajaj",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 21,
+  "Color": "Blanco",
+  "Anio": 2026,
+  "Fabricante": "Hyundai",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 22,
+  "Color": "Gris",
+  "Anio": 2009,
+  "Fabricante": "Mazda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 23,
+  "Color": "Negro",
+  "Anio": 2021,
+  "Fabricante": "Jeep",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 24,
+  "Color": "Gris",
+  "Anio": 2023,
+  "Fabricante": "Mitsubishi",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 25,
+  "Color": "Negro",
+  "Anio": 2022,
+  "Fabricante": "Kawasaki",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 26,
+  "Color": "Azul",
+  "Anio": 2025,
+  "Fabricante": "Kia",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 27,
+  "Color": "Azul",
+  "Anio": 2025,
+  "Fabricante": "Mazda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 28,
+  "Color": "Vino",
+  "Anio": 2020,
+  "Fabricante": "Jeep",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 29,
+  "Color": "Rojo",
+  "Anio": 2017,
+  "Fabricante": "Suzuki",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 30,
+  "Color": "Blanco",
+  "Anio": 2009,
+  "Fabricante": "Honda",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 31,
+  "Color": "Vino",
+  "Anio": 2024,
+  "Fabricante": "Kia",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 32,
+  "Color": "Plata",
+  "Anio": 2014,
+  "Fabricante": "Nissan",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 33,
+  "Color": "Vino",
+  "Anio": 2022,
+  "Fabricante": "Ford",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 34,
+  "Color": "Vino",
+  "Anio": 2021,
+  "Fabricante": "Ford",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 35,
+  "Color": "Blanco",
+  "Anio": 2017,
+  "Fabricante": "Suzuki",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 36,
+  "Color": "Vino",
+  "Anio": 2011,
+  "Fabricante": "Kia",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 37,
+  "Color": "Azul",
+  "Anio": 2022,
+  "Fabricante": "Hyundai",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 38,
+  "Color": "Verde",
+  "Anio": 2023,
+  "Fabricante": "Toyota",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 39,
+  "Color": "Azul",
+  "Anio": 2023,
+  "Fabricante": "Suzuki",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 40,
+  "Color": "Negro",
+  "Anio": 2014,
+  "Fabricante": "Kawasaki",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 41,
+  "Color": "Gris",
+  "Anio": 2022,
+  "Fabricante": "Toyota",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 42,
+  "Color": "Negro",
+  "Anio": 2008,
+  "Fabricante": "Kia",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 43,
+  "Color": "Negro",
+  "Anio": 2014,
+  "Fabricante": "Mitsubishi",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 44,
+  "Color": "Negro",
+  "Anio": 2009,
+  "Fabricante": "Ford",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 45,
+  "Color": "Azul",
+  "Anio": 2019,
+  "Fabricante": "Honda",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 46,
+  "Color": "Blanco",
+  "Anio": 2018,
+  "Fabricante": "Mazda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 47,
+  "Color": "Vino",
+  "Anio": 2012,
+  "Fabricante": "Honda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 48,
+  "Color": "Rojo",
+  "Anio": 2023,
+  "Fabricante": "Ford",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 49,
+  "Color": "Gris",
+  "Anio": 2024,
+  "Fabricante": "Suzuki",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 50,
+  "Color": "Negro",
+  "Anio": 2021,
+  "Fabricante": "Honda",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 51,
+  "Color": "Gris",
+  "Anio": 2026,
+  "Fabricante": "Nissan",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 52,
+  "Color": "Verde",
+  "Anio": 2020,
+  "Fabricante": "Hyundai",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 53,
+  "Color": "Rojo",
+  "Anio": 2020,
+  "Fabricante": "Toyota",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 54,
+  "Color": "Negro",
+  "Anio": 2020,
+  "Fabricante": "Toyota",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 55,
+  "Color": "Blanco",
+  "Anio": 2019,
+  "Fabricante": "Suzuki",
+  "Tipo": "Moto"
+ },
+ {
+  "Id": 56,
+  "Color": "Blanco",
+  "Anio": 2008,
+  "Fabricante": "Honda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 57,
+  "Color": "Vino",
+  "Anio": 2018,
+  "Fabricante": "Mazda",
+  "Tipo": "Sedán"
+ },
+ {
+  "Id": 58,
+  "Color": "Azul",
+  "Anio": 2022,
+  "Fabricante": "Suzuki",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 59,
+  "Color": "Negro",
+  "Anio": 2023,
+  "Fabricante": "Jeep",
+  "Tipo": "4x4"
+ },
+ {
+  "Id": 60,
+  "Color": "Gris",
+  "Anio": 2012,
+  "Fabricante": "Bajaj",
+  "Tipo": "Moto"
+ }
+]

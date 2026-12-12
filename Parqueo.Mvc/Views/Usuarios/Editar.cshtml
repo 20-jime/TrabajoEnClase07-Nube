@@ -1,0 +1,22 @@
+@model EditarRolesViewModel
+@{
+    ViewData["Title"] = "Cambiar perfiles";
+}
+<h1 class="h3">Perfiles de @Model.Usuario.NombreUsuario</h1>
+<form asp-action="Editar" asp-route-id="@Model.Usuario.Id" method="post" style="max-width:520px">
+    @foreach (var rol in Model.Roles)
+    {
+        var esBase = rol.Nombre == Roles.ReadOnly;
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" name="roles" value="@rol.Nombre" id="rol-@rol.Id"
+                   checked="@(esBase || Model.RolesAsignados.Contains(rol.Nombre))" disabled="@esBase" />
+            <label class="form-check-label" for="rol-@rol.Id">
+                <strong>@rol.Nombre</strong> <span class="text-muted small">— @rol.Descripcion @(esBase ? "(siempre asignado)" : "")</span>
+            </label>
+        </div>
+    }
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>
